@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>How Do We Sense the World?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF6E9;
+    --navy:#2B2A4C;
+    --coral:#FF6B5B;
+    --teal:#2FBFA6;
+    --sun:#FFC93C;
+    --violet:#8C6FE0;
+    --amber:#F0932B;
+    --rose:#E8598F;
+    --sky:#3EA6E0;
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 8% 12%, #FFE7B8 0, transparent 40%),
+      radial-gradient(circle at 95% 85%, #CDEFE7 0, transparent 45%),
+      var(--cream);
+    font-family:'Quicksand', sans-serif;
+    color:var(--navy);
+    padding:28px 18px 40px;
+  }
+  .page{
+    max-width:880px;
+    margin:0 auto;
+  }
+  header{
+    text-align:center;
+    margin-bottom:26px;
+  }
+  .eyebrow{
+    display:inline-block;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:2px;
+    color:var(--coral);
+    background:#FFE3DE;
+    padding:5px 16px;
+    border-radius:999px;
+    margin-bottom:10px;
+  }
+  h1{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:clamp(32px,6vw,46px);
+    margin:0 0 8px;
+    line-height:1.1;
+  }
+  h1 span{color:var(--teal);}
+  header p{
+    font-size:17px;
+    font-weight:600;
+    color:#5B5A7D;
+    margin:0;
+  }
+
+  .brain-line{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    margin:22px 0 8px;
+    font-family:'Baloo 2', sans-serif;
+    color:#8B89AE;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:1px;
+  }
+  .brain-line::before, .brain-line::after{
+    content:"";
+    height:2px;
+    width:60px;
+    background:repeating-linear-gradient(90deg,#D8D6EE 0 6px, transparent 6px 12px);
+  }
+
+  .signal{
+    background:linear-gradient(180deg,#F1FAFF,#FFFFFF);
+    border:3px solid #DBEFFA;
+  }
+  .signal::before{ color:rgba(30,124,176,0.06); }
+
+  .sense-card{
+    background:var(--card);
+    border-radius:28px;
+    padding:24px 24px 22px;
+    margin-bottom:22px;
+    box-shadow:0 10px 0 rgba(43,42,76,0.06), 0 2px 18px rgba(43,42,76,0.08);
+    display:grid;
+    grid-template-columns:200px 1fr;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+    row-gap:0;
+    column-gap:22px;
+  }
+  .sense-card::before{
+    content:attr(data-num);
+    position:absolute;
+    top:-6px;
+    right:14px;
+    font-family:'Baloo 2', sans-serif;
+    font-size:90px;
+    font-weight:800;
+    color:rgba(43,42,76,0.045);
+    line-height:1;
+  }
+  .art{
+    width:100%;
+    aspect-ratio:1/1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .art svg{width:100%; height:100%;}
+
+  .sense-title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:26px;
+    margin:0 0 6px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .sense-title .tag{
+    font-size:12px;
+    font-family:'Quicksand',sans-serif;
+    font-weight:700;
+    color:#fff;
+    padding:4px 11px;
+    border-radius:999px;
+    letter-spacing:0.5px;
+  }
+  .eyes .sense-title{color:var(--coral);}
+  .eyes .tag{background:var(--coral);}
+  .ears .sense-title{color:#2B9C87;}
+  .ears .tag{background:var(--teal);}
+  .nose .sense-title{color:#7357C9;}
+  .nose .tag{background:var(--violet);}
+  .touch .sense-title{color:#C67318;}
+  .touch .tag{background:var(--amber);}
+  .mouth .sense-title{color:#C23E72;}
+  .mouth .tag{background:var(--rose);}
+  .signal .sense-title{color:#1E7CB0;}
+  .signal .tag{background:var(--sky);}
+
+  .sense-card p{
+    font-size:16.5px;
+    line-height:1.55;
+    font-weight:600;
+    color:#42416B;
+    margin:0 0 10px;
+  }
+  .sense-card p:last-child{margin-bottom:0;}
+  .sense-card b{color:var(--navy);}
+
+  .fact{
+    display:inline-block;
+    margin-top:6px;
+    font-size:14px;
+    font-weight:700;
+    background:#FBF7EE;
+    border:2px dashed #E7DEC8;
+    border-radius:14px;
+    padding:8px 12px;
+    color:#8A6D2F;
+  }
+
+  .flow{
+    grid-column:1 / -1;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:6px;
+    margin-top:16px;
+    padding-top:16px;
+    border-top:2px dashed #EEE8D8;
+  }
+  .flow-step{
+    flex:1;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+  }
+  .flow-step .bubble{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    color:#fff;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    box-shadow:0 4px 0 rgba(43,42,76,0.12);
+  }
+  .flow-step .label{
+    font-size:12.5px;
+    font-weight:700;
+    color:#5B5A7D;
+    line-height:1.3;
+    max-width:90px;
+  }
+  .flow-arrow{
+    font-size:20px;
+    color:#D8D6EE;
+    font-weight:800;
+    margin:0 -2px 22px;
+  }
+  .eyes .bubble{background:var(--coral);}
+  .ears .bubble{background:var(--teal);}
+  .nose .bubble{background:var(--violet);}
+  .touch .bubble{background:var(--amber);}
+  .mouth .bubble{background:var(--rose);}
+  .signal .bubble{background:var(--sky);}
+
+  @media (max-width:620px){
+    .flow{flex-wrap:wrap;}
+    .flow-arrow{transform:rotate(90deg); margin:-6px 0;}
+    .flow-step{flex:0 0 100%;}
+  }
+
+  footer{
+    text-align:center;
+    margin-top:8px;
+    padding:20px;
+    background:var(--navy);
+    border-radius:24px;
+    color:#fff;
+  }
+  footer .brain-title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:20px;
+    margin:0 0 6px;
+    color:var(--sun);
+  }
+  footer p{
+    margin:0;
+    font-size:15px;
+    font-weight:600;
+    color:#DAD9F2;
+    max-width:520px;
+    margin:0 auto;
+    line-height:1.5;
+  }
+
+  @media (max-width:620px){
+    .sense-card{grid-template-columns:1fr; text-align:center;}
+    .art{max-width:180px; margin:0 auto;}
+    .sense-title{justify-content:center;}
+  }
+
+  /* ---- animations ---- */
+  .ray{ transform-origin:center; animation:pulse 1.8s ease-in-out infinite; }
+  .ray2{ animation-delay:.3s; }
+  .ray3{ animation-delay:.6s; }
+  @keyframes pulse{
+    0%,100%{opacity:.35;}
+    50%{opacity:1;}
+  }
+  .wave{ transform-origin:center; animation:wave 1.6s ease-in-out infinite; }
+  .wave2{ animation-delay:.25s; }
+  .wave3{ animation-delay:.5s; }
+  @keyframes wave{
+    0%,100%{opacity:.3; transform:scale(0.9);}
+    50%{opacity:1; transform:scale(1.04);}
+  }
+  .drift{ animation:drift 3s ease-in-out infinite; }
+  .drift2{ animation-delay:.6s; }
+  .drift3{ animation-delay:1.2s; }
+  @keyframes drift{
+    0%{ transform:translate(0,0); opacity:0;}
+    15%{ opacity:1;}
+    100%{ transform:translate(-46px,-8px); opacity:0;}
+  }
+
+  /* ---- trivia ---- */
+  .trivia{
+    background:var(--card);
+    border-radius:28px;
+    padding:26px 24px 28px;
+    margin-bottom:22px;
+    box-shadow:0 10px 0 rgba(43,42,76,0.06), 0 2px 18px rgba(43,42,76,0.08);
+  }
+  .trivia-head{ text-align:center; margin-bottom:18px; }
+  .trivia-head h2{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:26px;
+    margin:0 0 6px;
+  }
+  .trivia-head p{
+    margin:0;
+    font-weight:600;
+    color:#5B5A7D;
+    font-size:15px;
+  }
+  .trivia-tabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:center;
+    margin-bottom:20px;
+  }
+  .tab-btn{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:14.5px;
+    border:none;
+    cursor:pointer;
+    padding:10px 16px;
+    border-radius:999px;
+    background:#F1EFE4;
+    color:#7B7A9A;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    transition:transform .15s ease, background .2s ease, color .2s ease;
+  }
+  .tab-btn:hover{ transform:translateY(-2px); }
+  .tab-btn.active{ color:#fff; }
+  .tab-btn[data-sense="eyes"].active{ background:var(--coral); }
+  .tab-btn[data-sense="ears"].active{ background:var(--teal); }
+  .tab-btn[data-sense="nose"].active{ background:var(--violet); }
+  .tab-btn[data-sense="touch"].active{ background:var(--amber); }
+  .tab-btn[data-sense="mouth"].active{ background:var(--rose); }
+  .tab-btn .check{ display:none; font-size:13px; }
+  .tab-btn.done .check{ display:inline; }
+
+  .quiz-panel{ }
+  .quiz-progress{
+    text-align:center;
+    font-weight:700;
+    font-size:13px;
+    color:#8B89AE;
+    margin-bottom:14px;
+    letter-spacing:.5px;
+  }
+  .quiz-q{
+    background:#FBFAF5;
+    border:2px solid #F0EDE0;
+    border-radius:18px;
+    padding:16px 18px;
+    margin-bottom:14px;
+  }
+  .quiz-q .qtext{
+    font-weight:700;
+    font-size:16px;
+    margin:0 0 12px;
+    color:var(--navy);
+  }
+  .quiz-opts{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+  }
+  .opt-btn{
+    text-align:left;
+    font-family:'Quicksand', sans-serif;
+    font-weight:600;
+    font-size:14.5px;
+    padding:10px 13px;
+    border-radius:12px;
+    border:2px solid #E4E1D3;
+    background:#fff;
+    color:var(--navy);
+    cursor:pointer;
+    transition:background .15s ease, border-color .15s ease, transform .1s ease;
+  }
+  .opt-btn:hover:not(:disabled){ border-color:#C9C6B4; transform:translateY(-1px); }
+  .opt-btn:disabled{ cursor:default; }
+  .opt-btn.correct{ background:#DEF7E9; border-color:#4CBE7D; color:#1E7A46; }
+  .opt-btn.wrong{ background:#FCE3DF; border-color:#F0796A; color:#B3402C; }
+  .quiz-q.locked .opt-btn:not(.correct){ opacity:.55; }
+
+  .section-complete{
+    display:none;
+    text-align:center;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:16px;
+    color:#1E7A46;
+    background:#DEF7E9;
+    border-radius:14px;
+    padding:12px;
+    margin-top:4px;
+  }
+  .section-complete.show{ display:block; }
+
+  @media (max-width:520px){
+    .quiz-opts{ grid-template-columns:1fr; }
+  }
+
+  /* ---- congrats modal ---- */
+  .modal-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(43,42,76,0.55);
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:50;
+  }
+  .modal-overlay.show{ display:flex; }
+  .modal-card{
+    background:#fff;
+    border-radius:28px;
+    max-width:380px;
+    width:100%;
+    text-align:center;
+    padding:32px 26px 26px;
+    position:relative;
+    box-shadow:0 20px 50px rgba(0,0,0,0.25);
+    animation:pop .35s cubic-bezier(.26,1.4,.44,1);
+  }
+  @keyframes pop{
+    0%{ transform:scale(.7); opacity:0; }
+    100%{ transform:scale(1); opacity:1; }
+  }
+  .modal-emoji{ font-size:56px; margin-bottom:6px; }
+  .modal-card h3{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:24px;
+    margin:0 0 10px;
+    color:var(--coral);
+  }
+  .modal-card p{
+    font-weight:600;
+    color:#5B5A7D;
+    font-size:15px;
+    line-height:1.5;
+    margin:0 0 20px;
+  }
+  .modal-prize{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:19px;
+    background:linear-gradient(135deg,#FFD93D,#FF9F43);
+    color:#5A3A00;
+    border-radius:16px;
+    padding:14px;
+    margin-bottom:20px;
+  }
+  .modal-close{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    background:var(--navy);
+    color:#fff;
+    border:none;
+    border-radius:999px;
+    padding:11px 26px;
+    cursor:pointer;
+  }
+  .confetti{
+    position:absolute;
+    top:-10px; left:0; right:0;
+    height:40px;
+    pointer-events:none;
+    overflow:visible;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <span class="eyebrow">A TINY EXPLORER'S GUIDE</span>
+    <h1>How Do We <span>Sense</span> the World?</h1>
+    <p>Your body has amazing helpers that catch things from the world outside and tell your brain all about it!</p>
+  </header>
+
+  <div class="brain-line">EVERYTHING GOES TO YOUR BRAIN</div>
+
+  <!-- EYES -->
+  <section class="sense-card eyes" data-num="1">
+    <div class="art">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- sun -->
+        <circle cx="34" cy="34" r="16" fill="#FFC93C"/>
+        <g stroke="#FFC93C" stroke-width="4" stroke-linecap="round">
+          <line x1="34" y1="6" x2="34" y2="-2"/>
+          <line x1="12" y1="12" x2="6" y2="6"/>
+          <line x1="56" y1="12" x2="62" y2="6"/>
+        </g>
+        <!-- apple -->
+        <circle cx="98" cy="46" r="18" fill="#FF6B5B"/>
+        <rect x="95" y="24" width="5" height="10" rx="2" fill="#7A4B2E"/>
+        <path d="M100 28 q10 -6 14 2" stroke="#3CA678" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <!-- light rays sun to apple -->
+        <g stroke="#FFC93C" stroke-width="3" stroke-dasharray="4 4" fill="none">
+          <path class="ray" d="M44 40 L82 46"/>
+        </g>
+        <!-- rays apple to eye -->
+        <g stroke="#FF9E8F" stroke-width="3" stroke-dasharray="5 5" fill="none">
+          <path class="ray ray2" d="M92 60 L60 118"/>
+          <path class="ray ray3" d="M104 62 L100 118"/>
+        </g>
+        <!-- eye -->
+        <ellipse cx="90" cy="150" rx="56" ry="34" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="5"/>
+        <circle cx="90" cy="150" r="20" fill="#8C6FE0"/>
+        <circle cx="90" cy="150" r="10" fill="#2B2A4C"/>
+        <circle cx="84" cy="144" r="4" fill="#fff"/>
+        <path d="M34 150 Q90 108 146 150" stroke="#2B2A4C" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M34 150 Q90 192 146 150" stroke="#2B2A4C" stroke-width="5" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="copy">
+      <h2 class="sense-title">👀 Eyes <span class="tag">SEEING</span></h2>
+      <p>You can see the shiny red apple because <b>light bounces off it</b> — like a ball bouncing off a wall! That bounced light zooms into your eye.</p>
+      <p>Inside your eye, a tiny black dot called the <b>pupil</b> lets the light in. Your eye turns that light into a message and zips it straight to your <b>brain</b>, which shouts, <b>"That's an apple!"</b></p>
+      <span class="fact">✨ No light = no seeing. That's why it's dark when you close your eyes!</span>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><div class="bubble">☀️</div><div class="label">Light shines on the apple</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="bubble">🍎</div><div class="label">Light bounces off it</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="bubble">👁️</div><div class="label">Light zooms into your eye</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="bubble">🧠</div><div class="label">Brain decodes it: "Apple!"</div></div>
+    </div>
+  </section>
+
+  <!-- EARS -->
+  <section class="sense-card ears" data-num="2">
+    <div class="art">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- bell -->
+        <path d="M40 40 q-4 -20 20 -20 q24 0 20 20 l6 26 h-52 z" fill="#FFC93C"/>
+        <circle cx="60" cy="70" r="6" fill="#E0A62A"/>
+        <!-- sound waves from bell -->
+        <g stroke="#2FBFA6" stroke-width="4" fill="none" stroke-linecap="round">
+          <path class="wave" d="M78 30 q14 10 0 24"/>
+          <path class="wave wave2" d="M90 20 q26 20 0 46"/>
+          <path class="wave wave3" d="M102 10 q40 30 0 66"/>
+        </g>
+        <!-- ear -->
+        <path d="M130 150 q-30 -10 -22 -46 q6 -30 34 -30 q34 0 34 34 q0 22 -18 30 q-6 3 -6 14 q0 12 -12 14 q-10 2 -10 -16 z"
+              fill="#FFFFFF" stroke="#2B2A4C" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M136 122 q14 -6 14 10 q0 10 -10 12" stroke="#2B2A4C" stroke-width="5" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="copy">
+      <h2 class="sense-title">👂 Ears <span class="tag">HEARING</span></h2>
+      <p>Ring a bell and the air around it starts to <b>wiggle</b> — these tiny wiggles are called <b>sound waves</b>, and they zoom through the air in every direction.</p>
+      <p>When the wiggly air reaches your ear, it tickles a tiny stretchy drum inside called your <b>eardrum</b>. It shakes, and your ear sends that shaky message to your <b>brain</b>, which says, <b>"That's a bell!"</b></p>
+      <span class="fact">✨ In space there's no air to wiggle — so sound can't travel. Space is silent!</span>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><div class="bubble">🔔</div><div class="label">Bell rings, air wiggles</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="bubble">〰️</div><div class="label">Sound waves travel through air</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="bubble">👂</div><div class="label">Eardrum shakes</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="bubble">🧠</div><div class="label">Brain decodes it: "A bell!"</div></div>
+    </div>
+  </section>
+
+  <!-- NOSE -->
+  <section class="sense-card nose" data-num="3">
+    <div class="art">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- cookie -->
+        <circle cx="46" cy="50" r="24" fill="#D9A066"/>
+        <circle cx="38" cy="42" r="3" fill="#7A4B2E"/>
+        <circle cx="54" cy="46" r="3" fill="#7A4B2E"/>
+        <circle cx="44" cy="58" r="3" fill="#7A4B2E"/>
+        <circle cx="58" cy="60" r="3" fill="#7A4B2E"/>
+        <!-- floating smell dots -->
+        <circle class="drift" cx="86" cy="46" r="4" fill="#8C6FE0"/>
+        <circle class="drift drift2" cx="92" cy="60" r="4" fill="#8C6FE0"/>
+        <circle class="drift drift3" cx="98" cy="34" r="4" fill="#8C6FE0"/>
+        <!-- nose -->
+        <path d="M118 70 q6 40 -4 62 q26 14 46 -4 q10 -22 -4 -60 q-6 -14 -20 -14 q-14 0 -18 16 z"
+              fill="#FFFFFF" stroke="#2B2A4C" stroke-width="5" stroke-linejoin="round"/>
+        <ellipse cx="140" cy="140" rx="34" ry="16" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="5"/>
+        <ellipse cx="128" cy="140" rx="6" ry="8" fill="#2B2A4C"/>
+        <ellipse cx="152" cy="140" rx="6" ry="8" fill="#2B2A4C"/>
+      </svg>
+    </div>
+    <div class="copy">
+      <h2 class="sense-title">👃 Nose <span class="tag">SMELLING</span></h2>
+      <p>Warm cookies send out super tiny invisible bits called <b>smell particles</b>. They float through the air, just like little bits of glitter you can't see!</p>
+      <p>When those tiny bits float up into your <b>nostrils</b>, special sniffer cells catch them and send a message to your <b>brain</b>, which says, <b>"Mmm, cookies!"</b></p>
+      <span class="fact">✨ Dogs have way more sniffer cells than us — that's why their noses are so super-powered!</span>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><div class="bubble">🍪</div><div class="label">Cookie releases smell bits</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="bubble">✨</div><div class="label">Bits float through the air</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="bubble">👃</div><div class="label">Nose sniffs them in</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="bubble">🧠</div><div class="label">Brain decodes it: "Cookies!"</div></div>
+    </div>
+  </section>
+
+  <!-- TOUCH -->
+  <section class="sense-card touch" data-num="4">
+    <div class="art">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- fuzzy cotton ball -->
+        <circle cx="46" cy="48" r="20" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="5"/>
+        <circle cx="28" cy="36" r="7" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="4"/>
+        <circle cx="62" cy="32" r="7" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="4"/>
+        <circle cx="64" cy="60" r="7" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="4"/>
+        <circle cx="26" cy="58" r="6" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="4"/>
+        <!-- touch ripples -->
+        <g stroke="#F0932B" stroke-width="3" fill="none" stroke-dasharray="4 4">
+          <path class="ray" d="M70 66 L100 96"/>
+          <path class="ray ray2" d="M80 58 L112 84"/>
+        </g>
+        <!-- forearm -->
+        <path d="M126 190 Q118 150 128 122" stroke="#2B2A4C" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M160 190 Q156 150 158 124" stroke="#2B2A4C" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <!-- palm -->
+        <rect x="118" y="118" width="52" height="46" rx="20" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="5"/>
+        <!-- thumb -->
+        <rect x="96" y="128" width="30" height="16" rx="8" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="5"/>
+        <!-- fingers -->
+        <rect x="122" y="84" width="13" height="42" rx="6.5" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="4.5"/>
+        <rect x="138" y="78" width="13" height="48" rx="6.5" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="4.5"/>
+        <rect x="154" y="82" width="13" height="44" rx="6.5" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="4.5"/>
+        <!-- nerve zigzag signal up the arm -->
+        <path class="wave wave2" d="M140 160 l-8 12 l14 6 l-10 12" stroke="#F0932B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="copy">
+      <h2 class="sense-title">✋ Skin <span class="tag">TOUCHING</span></h2>
+      <p>When you touch something soft and fuzzy, tiny <b>nerve endings</b> hiding all over your skin feel the shape, the texture, and even the temperature.</p>
+      <p>Those nerve endings fire off a tiny electric message that zips super fast through your nerves, all the way up to your <b>brain</b>, which says, <b>"Ooh, soft and fuzzy!"</b></p>
+      <span class="fact">✨ Your fingertips have some of the most nerve endings of your whole body — that's why they're so good at feeling things!</span>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><div class="bubble">🧸</div><div class="label">You touch something</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="bubble">🖐️</div><div class="label">Nerve endings feel it</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="bubble">⚡</div><div class="label">Signal zips through nerves</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="bubble">🧠</div><div class="label">Brain decodes: "Soft!"</div></div>
+    </div>
+  </section>
+
+  <!-- TASTE -->
+  <section class="sense-card mouth" data-num="5">
+    <div class="art">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- lollipop -->
+        <line x1="70" y1="86" x2="70" y2="40" stroke="#2B2A4C" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="70" cy="34" r="24" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="5"/>
+        <path d="M70 34 m0 -16 a16 16 0 0 1 16 16 a16 16 0 0 1 -16 16 a9 9 0 0 1 -9 -9 a9 9 0 0 1 9 -9 a4 4 0 0 1 4 4"
+              fill="none" stroke="#E8598F" stroke-width="4" stroke-linecap="round"/>
+        <!-- taste sparkle -->
+        <g stroke="#E8598F" stroke-width="3" fill="none" stroke-dasharray="4 4">
+          <path class="ray" d="M70 92 L74 118"/>
+        </g>
+        <!-- mouth -->
+        <path d="M40 150 Q100 130 160 150 Q140 190 100 190 Q60 190 40 150 Z"
+              fill="#FFFFFF" stroke="#2B2A4C" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M52 148 Q100 164 148 148" stroke="#2B2A4C" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <!-- tongue -->
+        <path d="M62 156 Q100 176 138 156 Q132 182 100 184 Q68 182 62 156 Z" fill="#F58FAE" stroke="#2B2A4C" stroke-width="4"/>
+        <!-- taste buds -->
+        <circle class="wave" cx="84" cy="166" r="3.5" fill="#C23E72"/>
+        <circle class="wave wave2" cx="100" cy="172" r="3.5" fill="#C23E72"/>
+        <circle class="wave wave3" cx="116" cy="166" r="3.5" fill="#C23E72"/>
+      </svg>
+    </div>
+    <div class="copy">
+      <h2 class="sense-title">👅 Tongue <span class="tag">TASTING</span></h2>
+      <p>Yummy food dissolves a tiny bit in your spit, and little bumps on your tongue called <b>taste buds</b> catch those tiny bits of flavor.</p>
+      <p>Your taste buds figure out if it's sweet, sour, salty, or bitter, then send that message racing to your <b>brain</b>, which says, <b>"Yum, sweet!"</b></p>
+      <span class="fact">✨ You have about 10,000 taste buds, and they get replaced with new ones every couple of weeks!</span>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><div class="bubble">🍭</div><div class="label">Food touches your tongue</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="bubble">👅</div><div class="label">Taste buds catch the flavor</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="bubble">⚡</div><div class="label">Signal zips to your brain</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="bubble">🧠</div><div class="label">Brain decodes: "Sweet!"</div></div>
+    </div>
+  </section>
+
+  <div class="brain-line">HOW DOES THE MESSAGE ACTUALLY TRAVEL?</div>
+
+  <!-- NERVE IMPULSE -->
+  <section class="sense-card signal" data-num="?">
+    <div class="art">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- neuron 1 -->
+        <circle cx="40" cy="70" r="22" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="5"/>
+        <g stroke="#2B2A4C" stroke-width="3.5" stroke-linecap="round">
+          <line x1="22" y1="54" x2="10" y2="42"/>
+          <line x1="20" y1="70" x2="6" y2="70"/>
+          <line x1="22" y1="88" x2="10" y2="100"/>
+        </g>
+        <!-- axon to neuron 2 -->
+        <path d="M62 70 Q80 60 96 70" stroke="#2B2A4C" stroke-width="5" fill="none"/>
+        <circle class="ray" cx="72" cy="66" r="4" fill="#FFC93C"/>
+        <circle class="ray ray2" cx="86" cy="66" r="4" fill="#FFC93C"/>
+
+        <!-- neuron 2 -->
+        <circle cx="118" cy="70" r="20" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="5"/>
+
+        <!-- synapse gap with neurotransmitters -->
+        <line x1="138" y1="70" x2="150" y2="70" stroke="#2B2A4C" stroke-width="3" stroke-dasharray="2 4"/>
+        <circle class="drift" cx="140" cy="64" r="3" fill="#3EA6E0"/>
+        <circle class="drift drift2" cx="140" cy="72" r="3" fill="#3EA6E0"/>
+        <circle class="drift drift3" cx="140" cy="78" r="3" fill="#3EA6E0"/>
+
+        <!-- neuron 3 leading down to brain -->
+        <path d="M150 70 Q168 74 172 96" stroke="#2B2A4C" stroke-width="5" fill="none"/>
+        <circle cx="178" cy="112" r="18" fill="#FFFFFF" stroke="#2B2A4C" stroke-width="5"/>
+
+        <!-- brain -->
+        <path d="M60 150 q-6 -30 24 -30 q10 -10 24 0 q26 0 24 26 q10 8 2 22 q4 16 -16 18 q-8 10 -22 2 q-16 8 -24 -4 q-16 0 -12 -18 q-8 -6 0 -16 z"
+              fill="#FFFFFF" stroke="#2B2A4C" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M84 128 q6 10 -2 20 q8 4 2 14" stroke="#3EA6E0" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M104 124 q0 12 8 16 q-4 8 4 16" stroke="#3EA6E0" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="copy">
+      <h2 class="sense-title">⚡ The Message <span class="tag">NERVE IMPULSE</span></h2>
+      <p>Your body is full of tiny connected cells called <b>neurons</b>, all holding hands in a long chain from your eyes, ears, nose, skin, and tongue all the way to your brain.</p>
+      <p>When a sense organ picks something up, it doesn't send electricity like a lamp plugged into a wall. It sends a tiny, fast spark called a <b>nerve impulse</b>, zipping down one neuron at a time.</p>
+      <p>Between each neuron there's a tiny gap called a <b>synapse</b>. To hop across, the neuron squirts out tiny chemical messengers called <b>neurotransmitters</b> — and that wakes up the next neuron in the chain. Zap, squirt, zap, squirt, all the way to your brain!</p>
+      <span class="fact">✨ It's not just electricity, and it's not just chemicals — it's both together! Scientists call it an <b>electrochemical signal</b>, and it can travel faster than 100 meters per second.</span>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><div class="bubble">👁️</div><div class="label">Sense organ picks something up</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="bubble">⚡</div><div class="label">Nerve impulse zaps down the neuron</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="bubble">💧</div><div class="label">Neurotransmitters hop the synapse</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="bubble">🧠</div><div class="label">Brain reads the message</div></div>
+    </div>
+  </section>
+
+  <div class="brain-line">TEST WHAT YOU LEARNED</div>
+
+  <!-- TRIVIA -->
+  <section class="trivia">
+    <div class="trivia-head">
+      <h2>🎮 Sense Trivia Challenge</h2>
+      <p>Pick a sense, answer all 3 questions right, and unlock the surprise!</p>
+    </div>
+
+    <div class="trivia-tabs" id="triviaTabs">
+      <button class="tab-btn" data-sense="eyes">👀 Eyes <span class="check">✅</span></button>
+      <button class="tab-btn" data-sense="ears">👂 Ears <span class="check">✅</span></button>
+      <button class="tab-btn" data-sense="nose">👃 Nose <span class="check">✅</span></button>
+      <button class="tab-btn" data-sense="touch">✋ Touch <span class="check">✅</span></button>
+      <button class="tab-btn" data-sense="mouth">👅 Taste <span class="check">✅</span></button>
+    </div>
+
+    <div class="quiz-panel" id="quizPanel"></div>
+  </section>
+
+  <div class="modal-overlay" id="congratsModal">
+    <div class="modal-card">
+      <div class="modal-emoji">🎉</div>
+      <h3>You did it!</h3>
+      <p>You answered every question right in all 5 sense sections. You really are a sense superstar!</p>
+      <div class="modal-prize">🎮 You unlocked 5 minutes of Nintendo time! 🎮</div>
+      <button class="modal-close" id="modalClose">Yay!</button>
+    </div>
+  </div>
+
+  <footer>
+    <p class="brain-title">🧠 Mission Control: Your Brain</p>
+    <p>Your eyes, ears, nose, skin, and tongue are like little messengers. They catch light, wiggly air, floating smell bits, textures, and flavors — then rush the news to your brain, which turns it all into the world you see, hear, smell, feel, and taste!</p>
+  </footer>
+
+</div>
+<script>
+(function(){
+  const QUIZ_DATA = {
+    eyes: {
+      label: "Eyes",
+      questions: [
+        {
+          q: "Why can you see an apple?",
+          opts: [
+            {t:"Light bounces off it into your eyes", c:true},
+            {t:"Your eyes make their own colors", c:false},
+            {t:"The apple makes a sound", c:false},
+            {t:"Your nose smells it first", c:false}
+          ]
+        },
+        {
+          q: "What tiny black dot lets light into your eye?",
+          opts: [
+            {t:"The eyebrow", c:false},
+            {t:"The eardrum", c:false},
+            {t:"The pupil", c:true},
+            {t:"The eyelash", c:false}
+          ]
+        },
+        {
+          q: "What happens after your eye catches the light?",
+          opts: [
+            {t:"It disappears", c:false},
+            {t:"It sends a message to your brain", c:true},
+            {t:"It turns into a smell", c:false},
+            {t:"It bounces back to the sun", c:false}
+          ]
+        }
+      ]
+    },
+    ears: {
+      label: "Ears",
+      questions: [
+        {
+          q: "What are sound waves?",
+          opts: [
+            {t:"Beams of light", c:false},
+            {t:"Tiny wiggles in the air", c:true},
+            {t:"Little bits of food", c:false},
+            {t:"Drops of water", c:false}
+          ]
+        },
+        {
+          q: "What tickles inside your ear when sound arrives?",
+          opts: [
+            {t:"The pupil", c:false},
+            {t:"Taste buds", c:false},
+            {t:"The eardrum", c:true},
+            {t:"Nerve endings on skin", c:false}
+          ]
+        },
+        {
+          q: "Why is space silent?",
+          opts: [
+            {t:"Because it's too bright", c:false},
+            {t:"Because there are no ears in space", c:false},
+            {t:"Because sound is scared of the dark", c:false},
+            {t:"Because there's no air for sound to wiggle through", c:true}
+          ]
+        }
+      ]
+    },
+    nose: {
+      label: "Nose",
+      questions: [
+        {
+          q: "What floats through the air from a warm cookie to your nose?",
+          opts: [
+            {t:"Sound waves", c:false},
+            {t:"Light rays", c:false},
+            {t:"Smell particles", c:true},
+            {t:"Neurotransmitters", c:false}
+          ]
+        },
+        {
+          q: "Where do sniffer cells catch smell particles?",
+          opts: [
+            {t:"In your nostrils", c:true},
+            {t:"In your ears", c:false},
+            {t:"On your tongue", c:false},
+            {t:"On your fingertips", c:false}
+          ]
+        },
+        {
+          q: "Why do dogs smell things so well?",
+          opts: [
+            {t:"They have bigger eyes", c:false},
+            {t:"They eat more cookies", c:false},
+            {t:"They have way more sniffer cells than us", c:true},
+            {t:"They have better eardrums", c:false}
+          ]
+        }
+      ]
+    },
+    touch: {
+      label: "Touch",
+      questions: [
+        {
+          q: "What do you have hiding all over your skin that feel things?",
+          opts: [
+            {t:"Taste buds", c:false},
+            {t:"Pupils", c:false},
+            {t:"Sniffer cells", c:false},
+            {t:"Nerve endings", c:true}
+          ]
+        },
+        {
+          q: "Which body part has some of the most nerve endings?",
+          opts: [
+            {t:"Your elbows", c:false},
+            {t:"Your fingertips", c:true},
+            {t:"Your eyebrows", c:false},
+            {t:"Your hair", c:false}
+          ]
+        },
+        {
+          q: "What can nerve endings in your skin sense?",
+          opts: [
+            {t:"Only colors", c:false},
+            {t:"Only sounds", c:false},
+            {t:"Shape, texture, and temperature", c:true},
+            {t:"Only smells", c:false}
+          ]
+        }
+      ]
+    },
+    mouth: {
+      label: "Taste",
+      questions: [
+        {
+          q: "What are the little bumps on your tongue called?",
+          opts: [
+            {t:"Eardrums", c:false},
+            {t:"Pupils", c:false},
+            {t:"Taste buds", c:true},
+            {t:"Neurons", c:false}
+          ]
+        },
+        {
+          q: "About how many taste buds do you have?",
+          opts: [
+            {t:"About 10", c:false},
+            {t:"About 1", c:false},
+            {t:"About a million", c:false},
+            {t:"About 10,000", c:true}
+          ]
+        },
+        {
+          q: "What can your tongue tell apart?",
+          opts: [
+            {t:"Only sweet things", c:false},
+            {t:"Sweet, sour, salty, and bitter", c:true},
+            {t:"Only spicy things", c:false},
+            {t:"Colors", c:false}
+          ]
+        }
+      ]
+    }
+  };
+
+  const senseOrder = ["eyes","ears","nose","touch","mouth"];
+  const completed = { eyes:false, ears:false, nose:false, touch:false, mouth:false };
+  let hasWon = false;
+  let currentSense = "eyes";
+
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [a[i],a[j]] = [a[j],a[i]];
+    }
+    return a;
+  }
+
+  function renderPanel(sense){
+    currentSense = sense;
+    const data = QUIZ_DATA[sense];
+    const panel = document.getElementById('quizPanel');
+    const questions = shuffle(data.questions);
+    const answered = new Array(questions.length).fill(false);
+
+    panel.innerHTML = '';
+
+    const progress = document.createElement('div');
+    progress.className = 'quiz-progress';
+    progress.textContent = '0 / ' + questions.length + ' correct';
+    panel.appendChild(progress);
+
+    questions.forEach((qObj, qi) => {
+      const qDiv = document.createElement('div');
+      qDiv.className = 'quiz-q';
+
+      const qText = document.createElement('p');
+      qText.className = 'qtext';
+      qText.textContent = (qi+1) + ". " + qObj.q;
+      qDiv.appendChild(qText);
+
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'quiz-opts';
+
+      const shuffledOpts = shuffle(qObj.opts);
+
+      shuffledOpts.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.textContent = opt.t;
+        btn.addEventListener('click', () => {
+          if(qDiv.classList.contains('locked')) return;
+          if(opt.c){
+            btn.classList.add('correct');
+            qDiv.classList.add('locked');
+            optsWrap.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+            if(!answered[qi]){
+              answered[qi] = true;
+              const numCorrect = answered.filter(Boolean).length;
+              progress.textContent = numCorrect + ' / ' + questions.length + ' correct';
+              if(numCorrect === questions.length){
+                markSenseComplete(sense);
+              }
+            }
+          } else {
+            btn.classList.add('wrong');
+            setTimeout(() => { btn.classList.remove('wrong'); }, 700);
+          }
+        });
+        optsWrap.appendChild(btn);
+      });
+
+      qDiv.appendChild(optsWrap);
+      panel.appendChild(qDiv);
+    });
+
+    const doneMsg = document.createElement('div');
+    doneMsg.className = 'section-complete' + (completed[sense] ? ' show' : '');
+    doneMsg.textContent = '🌟 Section complete! Great job!';
+    doneMsg.id = 'doneMsg';
+    panel.appendChild(doneMsg);
+  }
+
+  function markSenseComplete(sense){
+    completed[sense] = true;
+    document.querySelector('.tab-btn[data-sense="'+sense+'"]').classList.add('done');
+    const doneMsg = document.getElementById('doneMsg');
+    if(doneMsg) doneMsg.classList.add('show');
+    checkAllComplete();
+  }
+
+  function checkAllComplete(){
+    const allDone = senseOrder.every(s => completed[s]);
+    if(allDone && !hasWon){
+      hasWon = true;
+      setTimeout(() => {
+        document.getElementById('congratsModal').classList.add('show');
+      }, 400);
+    }
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPanel(btn.dataset.sense);
+    });
+  });
+
+  document.getElementById('modalClose').addEventListener('click', () => {
+    document.getElementById('congratsModal').classList.remove('show');
+  });
+
+  // init
+  document.querySelector('.tab-btn[data-sense="eyes"]').classList.add('active');
+  renderPanel('eyes');
+})();
+</script>
+</body>
+</html>
